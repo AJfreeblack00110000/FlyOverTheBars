@@ -1,0 +1,12 @@
+{
+  "name": "fly-over-the-bars",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sitio web de calistenia Fly Over The Bars con admin basico y contenido editable.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

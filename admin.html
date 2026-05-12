@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin | Fly Over The Bars</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="admin-body">
+  <main class="admin-shell">
+    <section class="login-panel" data-login-panel>
+      <div>
+        <p class="eyebrow">Administrador</p>
+        <h1>Fly Over The Bars</h1>
+        <p>Entra para actualizar publicaciones, productos, links de afiliado, imagenes y textos principales sin tocar codigo.</p>
+      </div>
+
+      <form class="admin-form" data-login-form>
+        <label>
+          Usuario
+          <input name="username" type="text" autocomplete="username" required>
+        </label>
+        <label>
+          Contrasena
+          <input name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <button class="button" type="submit">Entrar</button>
+        <p class="form-message" data-login-message role="status"></p>
+      </form>
+    </section>
+
+    <section class="admin-panel hidden" data-admin-panel>
+      <header class="admin-topbar">
+        <div>
+          <p class="eyebrow">Panel de control</p>
+          <h1>Contenido del sitio</h1>
+        </div>
+        <div class="admin-actions">
+          <a class="button secondary" href="index.html">Ver sitio</a>
+          <button class="button secondary" type="button" data-export>Exportar JSON</button>
+          <label class="button secondary import-button">
+            Importar JSON
+            <input type="file" accept="application/json" data-import hidden>
+          </label>
+          <button class="button danger" type="button" data-logout>Salir</button>
+        </div>
+      </header>
+
+      <div class="admin-note">
+        <strong>Importante:</strong> este panel guarda cambios en el navegador con LocalStorage.
+        Para publicar esos cambios en otra computadora o hosting estatico, exporta el JSON y vuelve a importarlo en el navegador donde administraras el sitio.
+      </div>
+
+      <nav class="admin-tabs" aria-label="Secciones del administrador">
+        <button class="tab-button active" type="button" data-tab-target="settings">Inicio</button>
+        <button class="tab-button" type="button" data-tab-target="posts">Publicaciones</button>
+        <button class="tab-button" type="button" data-tab-target="products">Productos</button>
+        <button class="tab-button" type="button" data-tab-target="routines">Rutinas</button>
+        <button class="tab-button" type="button" data-tab-target="gallery">Imagenes</button>
+      </nav>
+
+      <section class="tab-panel active" data-tab="settings">
+        <form class="editor-grid" data-settings-form></form>
+      </section>
+
+      <section class="tab-panel" data-tab="posts">
+        <div class="admin-section-head">
+          <h2>Publicaciones</h2>
+          <button class="button" type="button" data-add="posts">Agregar publicacion</button>
+        </div>
+        <div class="editor-list" data-list="posts"></div>
+      </section>
+
+      <section class="tab-panel" data-tab="products">
+        <div class="admin-section-head">
+          <h2>Productos afiliados</h2>
+          <button class="button" type="button" data-add="products">Agregar producto</button>
+        </div>
+        <div class="editor-list" data-list="products"></div>
+      </section>
+
+      <section class="tab-panel" data-tab="routines">
+        <div class="admin-section-head">
+          <h2>Rutinas</h2>
+          <button class="button" type="button" data-add="routines">Agregar rutina</button>
+        </div>
+        <div class="editor-list" data-list="routines"></div>
+      </section>
+
+      <section class="tab-panel" data-tab="gallery">
+        <div class="admin-section-head">
+          <h2>Imagenes</h2>
+          <button class="button" type="button" data-add="gallery">Agregar imagen</button>
+        </div>
+        <div class="editor-list" data-list="gallery"></div>
+      </section>
+    </section>
+  </main>
+
+  <template data-editor-template>
+    <article class="editor-card">
+      <div class="editor-card-head">
+        <h3 data-editor-title>Elemento</h3>
+        <button class="icon-danger" type="button" data-delete>Eliminar</button>
+      </div>
+      <div class="editor-fields"></div>
+    </article>
+  </template>
+
+  <script src="assets/js/default-content.js"></script>
+  <script src="assets/js/generated-content.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>
